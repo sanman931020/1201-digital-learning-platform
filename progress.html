@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>progress.md 進程與進度｜數位學習平台開發規範文件</title>
+<meta name="description" content="以 Agentic Coding 開發數位學習平台的三份規範文件：spec.md、agent.md、progress.md。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233346d3'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--s2:#eef2f8;--text:#172033;--muted:#5b6478;--line:#dde3ee;--accent:#3346d3;--accent2:#0e9aa7;--warm:#e0663a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1220;--surface:#151c2e;--s2:#1c2540;--text:#e7ebf5;--muted:#9aa4bd;--line:#29334f;--accent:#8c9bff;--accent2:#43d1dc;--warm:#ff9a6e;color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+a{color:var(--accent)}code{font-family:ui-monospace,Consolas,monospace;background:var(--s2);padding:1px 6px;border-radius:5px;font-size:.88em}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,4vw,40px);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:grid;place-items:center;font-weight:800}
+.top b{font-size:1rem}.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}.top nav a{padding:6px 12px;border-radius:9px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.9rem}.top nav a.on,.top nav a:hover{background:var(--s2);color:var(--text)}
+.wrap{max-width:1160px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 60px}
+.hero{border-radius:22px;padding:clamp(26px,5vw,56px);color:#fff;background:radial-gradient(900px 380px at 0% 0%,#5a6cff,transparent 60%),radial-gradient(700px 360px at 100% 100%,#0fb4c2,transparent 55%),#121a3a;position:relative;overflow:hidden}
+.hero .k{letter-spacing:.2em;font-size:.8rem;font-weight:700;opacity:.85}.hero h1{font-size:clamp(1.9rem,4.6vw,3.1rem);margin:.25em 0 .2em;line-height:1.25}.hero p{max-width:720px;opacity:.92;font-size:1.05rem}
+.hero code{background:rgba(255,255,255,.15);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.btn.pri{background:var(--warm);border-color:transparent;color:#fff}.hero .btn:not(.pri){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 24px rgba(20,30,60,.06);display:flex;flex-direction:column;gap:8px}
+.card .n{font-size:1.8rem;color:var(--accent)}.card h2{margin:0;font-family:ui-monospace,Consolas,monospace;font-size:1.3rem}.card .zh{font-weight:800;color:var(--accent2)}.card .q{font-weight:700}.card p{margin:0;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:14px}.flow div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem}.flow b{display:block;color:var(--accent)}
+h2.sec{margin-top:36px}
+.doc{display:grid;grid-template-columns:240px minmax(0,1fr);gap:30px;align-items:start}
+.toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;font-size:.88rem;border-left:2px solid var(--line);padding-left:12px}
+.toc a{display:block;text-decoration:none;color:var(--muted);padding:3px 0}.toc a.h3{padding-left:12px;font-size:.84rem}.toc a:hover{color:var(--accent)}
+.md{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,40px);min-width:0}
+.md h1{font-size:1.9rem;margin-top:0}.md h2{margin-top:2em;padding-bottom:.3em;border-bottom:2px solid var(--line)}.md h3{margin-top:1.5em}
+.md blockquote{margin:0 0 1em;padding:10px 16px;border-left:4px solid var(--accent2);background:var(--s2);border-radius:0 10px 10px 0;color:var(--muted)}.md blockquote p{margin:.2em 0}
+.md table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:.92rem;display:block;overflow-x:auto}.md th,.md td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}.md th{background:var(--s2)}
+.md pre{background:#0f1529;color:#e3e8ff;padding:14px 16px;border-radius:12px;overflow-x:auto}.md pre code{background:none;color:inherit;padding:0}
+.md hr{border:0;border-top:1px dashed var(--line);margin:24px 0}.md li{margin:3px 0}.md input[type=checkbox]{margin-right:6px}
+.dl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px;border-top:1px solid var(--line)}
+@media (max-width:900px){.doc{grid-template-columns:1fr}.toc{position:static;max-height:none;border-left:0;padding:0;display:none}}
+@media print{.top,.toc,.dl,footer{display:none}.doc{display:block}.md{border:0;padding:0}}
+</style></head><body>
+<header class="top"><a class="logo" href="index.html" aria-label="首頁">A</a><b>數位學習平台開發規範文件</b>
+<nav><a href="index.html" class="">首頁</a><a href="spec.html" class="">spec.md</a><a href="agent.html" class="">agent.md</a><a href="progress.html" class="on">progress.md</a><a href="platform/index.html">平台</a></nav></header>
+<main class="wrap"><div class="doc"><nav class="toc" aria-label="本文目錄"><b>progress.md　進程與進度</b><a class="h2" href="#s2">1. 目前狀態</a><a class="h2" href="#s3">2. 里程碑總覽</a><a class="h2" href="#s4">3. 任務清單</a><a class="h3" href="#s5">M0 規劃 ✅</a><a class="h3" href="#s6">M1 內容資料化 ⬜</a><a class="h3" href="#s7">M2 骨架與共用元件 ⬜</a><a class="h3" href="#s8">M3 互動模擬 ⬜（可平行）</a><a class="h3" href="#s9">M4 三節課頁面 ⬜</a><a class="h3" href="#s10">M5 ACT01 與 AI 追問 ⬜</a><a class="h3" href="#s11">M6 評量與教師端 ⬜</a><a class="h3" href="#s12">M7 驗收與部署 ⬜</a><a class="h2" href="#s13">4. 驗收追蹤</a><a class="h2" href="#s14">5. 待確認事項與決策紀錄</a><a class="h3" href="#s15">5.1 待確認（需要使用者決定）</a><a class="h3" href="#s16">5.2 已決策</a><a class="h2" href="#s17">6. 更新規則（agent 必須遵守）</a><a class="h2" href="#s18">7. 工作日誌</a></nav>
+<div><div class="dl"><a class="btn" href="progress.md" download>⤓ 下載 progress.md</a><a class="btn" href="javascript:print()">🖨 列印</a></div><article class="md"><h1 id="s1">progress.md｜進程與進度</h1><blockquote>
+<p>數位學習平台開發規範文件之三。本文件是開發過程中<strong>唯一的進度紀錄</strong>。<br>作者：吳三曼｜建立日期：2026-12-01<br>規則：agent 每次開工先讀本文件，收工前必須更新本文件（見 §6）。</p>
+</blockquote>
+<hr>
+<h2 id="s2">1. 目前狀態</h2><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>目前階段</td>
+<td><strong>M0 規劃</strong>（已完成）→ 下一階段 M1 內容資料化</td>
+</tr>
+<tr>
+<td>整體進度</td>
+<td>1 / 8 個里程碑完成</td>
+</tr>
+<tr>
+<td>下一步</td>
+<td>開始 M1：把 01、02、03 轉成 <code>js/data/</code> 資料檔，並建立逐段比對腳本</td>
+</tr>
+<tr>
+<td>阻礙</td>
+<td>無</td>
+</tr>
+<tr>
+<td>最近更新</td>
+<td>2026-12-01，M0 規劃完成，三份規範文件定稿</td>
+</tr>
+</tbody></table>
+<p>狀態圖示：⬜ 待開始　🟦 進行中　✅ 完成　⛔ 受阻</p>
+<hr>
+<h2 id="s3">2. 里程碑總覽</h2><table>
+<thead>
+<tr>
+<th>里程碑</th>
+<th>名稱</th>
+<th>目標</th>
+<th>對應規格</th>
+<th>預估</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M0</td>
+<td>規劃</td>
+<td>分析 10 份文件，訂定 spec／agent／progress</td>
+<td>全部</td>
+<td>1 天</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>內容資料化</td>
+<td>原始文件轉成資料檔，逐段比對無誤</td>
+<td>§3、§8、§9</td>
+<td>1 天</td>
+<td>⬜</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>骨架與共用元件</td>
+<td>路由、版面、儲存、共用元件、樣式</td>
+<td>§5、§6、F-REC</td>
+<td>1 天</td>
+<td>⬜</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>互動模擬</td>
+<td>7 個模擬依 07A、07B 規格完成</td>
+<td>F-SIM</td>
+<td>2 天</td>
+<td>⬜</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>三節課頁面</td>
+<td>所有步驟與學習單題型</td>
+<td>F-LES、F-WS</td>
+<td>2 天</td>
+<td>⬜</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>ACT01 與 AI 追問</td>
+<td>四區版面、追問規則、轉教師</td>
+<td>F-ACT、F-AI</td>
+<td>1 天</td>
+<td>⬜</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>評量與教師端</td>
+<td>前後測、隨堂、細目表、教師端、紀錄匯入</td>
+<td>F-TST、F-TCH</td>
+<td>1 天</td>
+<td>⬜</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>驗收與部署</td>
+<td>全站驗收、內容稽核、GitHub Pages 上線</td>
+<td>§7</td>
+<td>1 天</td>
+<td>⬜</td>
+</tr>
+</tbody></table>
+<p><strong>依賴關係</strong>：M1 → M2 → M4；M3 可與 M2 平行（由模擬代理負責）；M5 需要 M3、M4；M6 需要 M2；M7 需要全部完成。</p>
+<hr>
+<h2 id="s4">3. 任務清單</h2><h3 id="s5">M0 規劃 ✅</h3><ul>
+<li><input checked="" disabled="" type="checkbox"> 逐份讀取 10 份原始文件（含表格與圖片）</li>
+<li><input checked="" disabled="" type="checkbox"> 分析各文件角色與串接關係（概念、探究、證據三條主線）</li>
+<li><input checked="" disabled="" type="checkbox"> 找出原文件缺漏：第 1、3 節學習單題目、評量題目、07A 照片與模擬檔、10 的提示範例只有三份</li>
+<li><input checked="" disabled="" type="checkbox"> 決定技術方向：純前端、零依賴、可離線、GitHub Pages</li>
+<li><input checked="" disabled="" type="checkbox"> 撰寫並定稿 <code>spec.md</code>、<code>agent.md</code>、<code>progress.md</code></li>
+</ul>
+<h3 id="s6">M1 內容資料化 ⬜</h3><ul>
+<li><input disabled="" type="checkbox"> <code>content.js</code>：單元總覽、4 個知識節點正文（逐字）、三節步驟編排 — 規格 §3</li>
+<li><input disabled="" type="checkbox"> <code>worksheets.js</code>：第 2 節 Q1–Q6 原文；第 1、3 節依 §8 補擬並標示來源 — F-WS</li>
+<li><input disabled="" type="checkbox"> <code>questions.js</code>：前測、三份隨堂、後測依 06 補擬 — F-TST-01</li>
+<li><input disabled="" type="checkbox"> <code>teacher.js</code>：02 教案表格、10 學習困難、04 延伸資源 — F-TCH</li>
+<li><input disabled="" type="checkbox"> <code>assets.js</code>：07A 素材清單與分類（實拍／模型／示意圖） — C-5</li>
+<li><input disabled="" type="checkbox"> 建立逐段比對腳本；01、02、03 比對全部相符 — A-09</li>
+<li><input disabled="" type="checkbox"> 建立 <code>tools/gen-qbank.js</code>；五份評量驗證通過 — A-08</li>
+<li><strong>完成條件</strong>：A-08、A-09 通過；所有補擬題都有 <code>src</code> 與 <code>basis</code></li>
+</ul>
+<h3 id="s7">M2 骨架與共用元件 ⬜</h3><ul>
+<li><input disabled="" type="checkbox"> <code>index.html</code>、hash 路由、側欄與頂部列 — UI-01</li>
+<li><input disabled="" type="checkbox"> <code>style.css</code>：色彩變數、深色模式、斷點、自適應網格 — UI-02～UI-04</li>
+<li><input disabled="" type="checkbox"> <code>store.js</code>：登入、作答、操作紀錄、匯出 JSON／CSV／HTML、清除 — F-REC-01～04</li>
+<li><input disabled="" type="checkbox"> <code>ui.js</code>：元素建構、提示、對話框、燈箱、回饋樣式 — UI-05</li>
+<li><input disabled="" type="checkbox"> <code>components.js</code>：選擇、畫板、關鍵要素覆蓋、修訂流程 — R-E4</li>
+<li><strong>完成條件</strong>：空白頁面可在三種寬度正常切換；紀錄可下載並重新整理後保留</li>
+</ul>
+<h3 id="s8">M3 互動模擬 ⬜（可平行）</h3><ul>
+<li><input disabled="" type="checkbox"> 共用工具：自適應畫布、色彩讀取、頁面隱藏時暫停</li>
+<li><input disabled="" type="checkbox"> 繩波疊加（07B 全部參數） — F-SIM-01</li>
+<li><input disabled="" type="checkbox"> 36 秒動畫（5 個鏡頭與字幕） — F-SIM-02</li>
+<li><input disabled="" type="checkbox"> 水波干涉（俯視、3D、觀察點、腹線／節線） — F-SIM-03</li>
+<li><input disabled="" type="checkbox"> M02 次波模型（不寫結論） — F-SIM-04</li>
+<li><input disabled="" type="checkbox"> 雙狹縫理想模型（主流程鎖定參數） — F-SIM-05</li>
+<li><input disabled="" type="checkbox"> 單狹縫繞射（可比較雙狹縫） — F-SIM-06</li>
+<li><input disabled="" type="checkbox"> 薄膜干涉（逐步兩路光、色帶） — F-SIM-07</li>
+<li><input disabled="" type="checkbox"> 獨立測試頁，全部模擬掛載無錯誤</li>
+<li><strong>完成條件</strong>：介面符合 R-E5；375 px 可操作；無 console 錯誤</li>
+</ul>
+<h3 id="s9">M4 三節課頁面 ⬜</h3><ul>
+<li><input disabled="" type="checkbox"> 步驟類型：情境、閱讀（含讀完檢核）、學習單、素材、修訂、分類、隨堂連結 — F-LES-01</li>
+<li><input disabled="" type="checkbox"> 預測鎖定與觀察遮罩 — F-LES-03</li>
+<li><input disabled="" type="checkbox"> 9 種學習單題型 — F-WS-01～09</li>
+<li><input disabled="" type="checkbox"> 卡關提示一次一層 — 10</li>
+<li><input disabled="" type="checkbox"> 跨節 CER 修訂與徽章 — F-LES-04、05</li>
+<li><strong>完成條件</strong>：三節課從頭到尾可走完；學生端看不到答案（R-C6）</li>
+</ul>
+<h3 id="s10">M5 ACT01 與 AI 追問 ⬜</h3><ul>
+<li><input disabled="" type="checkbox"> ACT01 四區版面與進入條件 — F-ACT-01～05</li>
+<li><input disabled="" type="checkbox"> 離線規則式追問：迷思偵測、L1／L2、連續計數、轉教師 — F-AI-01～04</li>
+<li><input disabled="" type="checkbox"> 選用的本機語言模型串接與失敗退回 — F-AI-05、06</li>
+<li><input disabled="" type="checkbox"> AI 查核活動 — 06「查核 AI 回饋」</li>
+<li><strong>完成條件</strong>：A-01～A-05 通過</li>
+</ul>
+<h3 id="s11">M6 評量與教師端 ⬜</h3><ul>
+<li><input disabled="" type="checkbox"> 評量頁：作答、交卷、計分、解析、達成率 — F-TST-02、03</li>
+<li><input disabled="" type="checkbox"> 教師端 8 個分頁 — F-TCH</li>
+<li><input disabled="" type="checkbox"> 匯入全班 JSON、合併匯出 CSV — F-REC-05</li>
+<li><input disabled="" type="checkbox"> 單元統整、延伸學習、素材說明頁</li>
+<li><strong>完成條件</strong>：全部評量可交卷；教師端資料與原文件一致</li>
+</ul>
+<h3 id="s12">M7 驗收與部署 ⬜</h3><ul>
+<li><input disabled="" type="checkbox"> 全路由巡檢 — A-06</li>
+<li><input disabled="" type="checkbox"> 手機、平板、深色模式檢查 — A-07、UI-07</li>
+<li><input disabled="" type="checkbox"> 稽核代理逐份比對原始文件，修正落差</li>
+<li><input disabled="" type="checkbox"> 網站頁面姓名與版權檢查（只出現吳三曼） — R-C7</li>
+<li><input disabled="" type="checkbox"> 建立 GitHub 儲存庫與 Pages 自動部署 — §6</li>
+<li><input disabled="" type="checkbox"> 公開網址再巡檢一次</li>
+<li><strong>完成條件</strong>：§7 全部驗收情境通過；公開網址可用</li>
+</ul>
+<hr>
+<h2 id="s13">4. 驗收追蹤</h2><table>
+<thead>
+<tr>
+<th>編號</th>
+<th>驗收情境</th>
+<th>負責里程碑</th>
+<th>結果</th>
+<th>證據</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A-01</td>
+<td>正常操作</td>
+<td>M5</td>
+<td>⬜</td>
+<td></td>
+</tr>
+<tr>
+<td>A-02</td>
+<td>Q4 未填完整</td>
+<td>M5</td>
+<td>⬜</td>
+<td></td>
+</tr>
+<tr>
+<td>A-03</td>
+<td>索取答案、提示後仍卡住</td>
+<td>M5</td>
+<td>⬜</td>
+<td></td>
+</tr>
+<tr>
+<td>A-04</td>
+<td>斷網或 AI 逾時</td>
+<td>M5</td>
+<td>⬜</td>
+<td></td>
+</tr>
+<tr>
+<td>A-05</td>
+<td>重新開啟、下載資料</td>
+<td>M5</td>
+<td>⬜</td>
+<td></td>
+</tr>
+<tr>
+<td>A-06</td>
+<td>全路由巡檢</td>
+<td>M7</td>
+<td>⬜</td>
+<td></td>
+</tr>
+<tr>
+<td>A-07</td>
+<td>手機 375 px</td>
+<td>M7</td>
+<td>⬜</td>
+<td></td>
+</tr>
+<tr>
+<td>A-08</td>
+<td>題庫驗證</td>
+<td>M1</td>
+<td>⬜</td>
+<td></td>
+</tr>
+<tr>
+<td>A-09</td>
+<td>內容比對</td>
+<td>M1</td>
+<td>⬜</td>
+<td></td>
+</tr>
+</tbody></table>
+<p>「證據」欄要寫具體數字，例如「44 個頁面、0 個錯誤」「95 段中 95 段相符」。</p>
+<hr>
+<h2 id="s14">5. 待確認事項與決策紀錄</h2><h3 id="s15">5.1 待確認（需要使用者決定）</h3><table>
+<thead>
+<tr>
+<th>編號</th>
+<th>問題</th>
+<th>狀態</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Q-1</td>
+<td>原始文件缺少 09 號，是否有遺漏？</td>
+<td>待確認</td>
+</tr>
+<tr>
+<td>Q-2</td>
+<td>03 標示雙狹縫為「第 3 節」，02 與 08 為「第 2 節」</td>
+<td>暫依 02 處理，待確認</td>
+</tr>
+<tr>
+<td>Q-3</td>
+<td>補擬題目由哪位教師覆核？</td>
+<td>待確認</td>
+</tr>
+</tbody></table>
+<h3 id="s16">5.2 已決策</h3><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>決策</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-12-01</td>
+<td>採純前端、零依賴、classic script</td>
+<td>可離線、可直接開啟、部署免費</td>
+</tr>
+<tr>
+<td>2026-12-01</td>
+<td>AI 預設為離線規則式追問</td>
+<td>不依賴付費服務；可另接免費本機模型</td>
+</tr>
+<tr>
+<td>2026-12-01</td>
+<td>學生端不顯示成功規準</td>
+<td>05：提供學生時請移除</td>
+</tr>
+<tr>
+<td>2026-12-01</td>
+<td>網站頁面只顯示作者吳三曼；需署名的授權資訊另存檔案</td>
+<td>依使用者要求，並符合照片授權條款</td>
+</tr>
+<tr>
+<td>2026-12-01</td>
+<td>課堂主流程鎖定模擬參數，進階模式另放延伸學習</td>
+<td>02：不掃描參數</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="s17">6. 更新規則（agent 必須遵守）</h2><ol>
+<li>開工時：把要做的任務改成 🟦，並更新 §1「目前狀態」。</li>
+<li>完成任務：打勾，並在任務後面寫一行驗證證據。</li>
+<li>完成里程碑：把 §2 狀態改為 ✅，並填寫 §4 對應的驗收結果。</li>
+<li>遇到阻礙：狀態改為 ⛔，在 §5.1 新增待確認事項，並停下來詢問使用者。</li>
+<li>做了任何決策：寫進 §5.2，附上理由。</li>
+<li>每次收工：在 §7 工作日誌新增一筆。</li>
+<li>不得刪除舊紀錄；更正時保留原文並註明更正原因。</li>
+</ol>
+<hr>
+<h2 id="s18">7. 工作日誌</h2><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>里程碑</th>
+<th>做了什麼</th>
+<th>驗證</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-12-01</td>
+<td>M0</td>
+<td>完成 10 份文件分析、缺漏清單、技術選型；三份規範文件定稿</td>
+<td>文件對照矩陣涵蓋 10 份文件</td>
+<td>開始 M1 內容資料化</td>
+</tr>
+</tbody></table>
+<hr>
+<p>© 2026 吳三曼</p>
+</article></div></div></main>
+<footer>© 2026 吳三曼　版權所有</footer></body></html>

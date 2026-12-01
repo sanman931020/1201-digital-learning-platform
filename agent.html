@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agent.md 工作守則｜數位學習平台開發規範文件</title>
+<meta name="description" content="以 Agentic Coding 開發數位學習平台的三份規範文件：spec.md、agent.md、progress.md。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233346d3'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--s2:#eef2f8;--text:#172033;--muted:#5b6478;--line:#dde3ee;--accent:#3346d3;--accent2:#0e9aa7;--warm:#e0663a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1220;--surface:#151c2e;--s2:#1c2540;--text:#e7ebf5;--muted:#9aa4bd;--line:#29334f;--accent:#8c9bff;--accent2:#43d1dc;--warm:#ff9a6e;color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+a{color:var(--accent)}code{font-family:ui-monospace,Consolas,monospace;background:var(--s2);padding:1px 6px;border-radius:5px;font-size:.88em}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,4vw,40px);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:grid;place-items:center;font-weight:800}
+.top b{font-size:1rem}.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}.top nav a{padding:6px 12px;border-radius:9px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.9rem}.top nav a.on,.top nav a:hover{background:var(--s2);color:var(--text)}
+.wrap{max-width:1160px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 60px}
+.hero{border-radius:22px;padding:clamp(26px,5vw,56px);color:#fff;background:radial-gradient(900px 380px at 0% 0%,#5a6cff,transparent 60%),radial-gradient(700px 360px at 100% 100%,#0fb4c2,transparent 55%),#121a3a;position:relative;overflow:hidden}
+.hero .k{letter-spacing:.2em;font-size:.8rem;font-weight:700;opacity:.85}.hero h1{font-size:clamp(1.9rem,4.6vw,3.1rem);margin:.25em 0 .2em;line-height:1.25}.hero p{max-width:720px;opacity:.92;font-size:1.05rem}
+.hero code{background:rgba(255,255,255,.15);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.btn.pri{background:var(--warm);border-color:transparent;color:#fff}.hero .btn:not(.pri){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 24px rgba(20,30,60,.06);display:flex;flex-direction:column;gap:8px}
+.card .n{font-size:1.8rem;color:var(--accent)}.card h2{margin:0;font-family:ui-monospace,Consolas,monospace;font-size:1.3rem}.card .zh{font-weight:800;color:var(--accent2)}.card .q{font-weight:700}.card p{margin:0;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:14px}.flow div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem}.flow b{display:block;color:var(--accent)}
+h2.sec{margin-top:36px}
+.doc{display:grid;grid-template-columns:240px minmax(0,1fr);gap:30px;align-items:start}
+.toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;font-size:.88rem;border-left:2px solid var(--line);padding-left:12px}
+.toc a{display:block;text-decoration:none;color:var(--muted);padding:3px 0}.toc a.h3{padding-left:12px;font-size:.84rem}.toc a:hover{color:var(--accent)}
+.md{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,40px);min-width:0}
+.md h1{font-size:1.9rem;margin-top:0}.md h2{margin-top:2em;padding-bottom:.3em;border-bottom:2px solid var(--line)}.md h3{margin-top:1.5em}
+.md blockquote{margin:0 0 1em;padding:10px 16px;border-left:4px solid var(--accent2);background:var(--s2);border-radius:0 10px 10px 0;color:var(--muted)}.md blockquote p{margin:.2em 0}
+.md table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:.92rem;display:block;overflow-x:auto}.md th,.md td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}.md th{background:var(--s2)}
+.md pre{background:#0f1529;color:#e3e8ff;padding:14px 16px;border-radius:12px;overflow-x:auto}.md pre code{background:none;color:inherit;padding:0}
+.md hr{border:0;border-top:1px dashed var(--line);margin:24px 0}.md li{margin:3px 0}.md input[type=checkbox]{margin-right:6px}
+.dl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px;border-top:1px solid var(--line)}
+@media (max-width:900px){.doc{grid-template-columns:1fr}.toc{position:static;max-height:none;border-left:0;padding:0;display:none}}
+@media print{.top,.toc,.dl,footer{display:none}.doc{display:block}.md{border:0;padding:0}}
+</style></head><body>
+<header class="top"><a class="logo" href="index.html" aria-label="首頁">A</a><b>數位學習平台開發規範文件</b>
+<nav><a href="index.html" class="">首頁</a><a href="spec.html" class="">spec.md</a><a href="agent.html" class="on">agent.md</a><a href="progress.html" class="">progress.md</a><a href="platform/index.html">平台</a></nav></header>
+<main class="wrap"><div class="doc"><nav class="toc" aria-label="本文目錄"><b>agent.md　工作守則</b><a class="h2" href="#s2">0. 三份文件的分工</a><a class="h2" href="#s3">1. 每次工作的標準流程</a><a class="h2" href="#s4">2. 內容守則（教材的正確性）</a><a class="h2" href="#s5">3. 工程守則（程式品質）</a><a class="h2" href="#s6">4. AI 功能守則</a><a class="h2" href="#s7">5. 安全與隱私守則</a><a class="h2" href="#s8">6. 驗證守則（Definition of Done）</a><a class="h2" href="#s9">7. 禁止事項（任何情況都不能做）</a><a class="h2" href="#s10">8. 需要停下來問使用者的情況</a><a class="h2" href="#s11">9. 回報格式</a><a class="h2" href="#s12">10. 子代理分工建議</a></nav>
+<div><div class="dl"><a class="btn" href="agent.md" download>⤓ 下載 agent.md</a><a class="btn" href="javascript:print()">🖨 列印</a></div><article class="md"><h1 id="s1">agent.md｜工作守則</h1><blockquote>
+<p>數位學習平台開發規範文件之二。本文件規定 agent「怎麼做事」。<br>適用：所有參與本專案開發的 AI agent 與子代理（subagent）<br>作者：吳三曼｜版本：v1.0｜日期：2026-12-01</p>
+</blockquote>
+<hr>
+<h2 id="s2">0. 三份文件的分工</h2><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>回答的問題</th>
+<th>agent 的使用方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>spec.md</code></td>
+<td>要做出什麼？</td>
+<td>開工前讀；每項實作都要對應規格編號</td>
+</tr>
+<tr>
+<td><code>agent.md</code></td>
+<td>怎麼做？什麼不能做？</td>
+<td>每次開工前讀；有衝突時以本文件的禁止事項為最優先</td>
+</tr>
+<tr>
+<td><code>progress.md</code></td>
+<td>做到哪裡？下一步是什麼？</td>
+<td>開工時讀、收工時寫；是唯一的進度紀錄</td>
+</tr>
+</tbody></table>
+<p><strong>優先順序</strong>：使用者當下的明確指示 ＞ <code>agent.md</code> 禁止事項 ＞ <code>spec.md</code> ＞ 原始教學文件 ＞ agent 自己的判斷。</p>
+<hr>
+<h2 id="s3">1. 每次工作的標準流程</h2><ol>
+<li><strong>讀</strong>：讀 <code>progress.md</code> 的「目前狀態」與「下一步」，再讀相關的 <code>spec.md</code> 章節。</li>
+<li><strong>計畫</strong>：把要做的事拆成小步驟，每一步都標上規格編號。超過 3 個檔案的變更要先列出受影響的檔案。</li>
+<li><strong>做</strong>：一次只處理一個規格項目；改完立刻做語法檢查。</li>
+<li><strong>驗證</strong>：依 §6 做自我驗證；沒有驗證過的事不能寫「完成」。</li>
+<li><strong>記錄</strong>：更新 <code>progress.md</code>（狀態、證據、遇到的問題、下一步）。</li>
+<li><strong>回報</strong>：用使用者看得懂的語言說明做了什麼、怎麼驗證、還剩什麼。</li>
+</ol>
+<hr>
+<h2 id="s4">2. 內容守則（教材的正確性）</h2><ul>
+<li><strong>R-C1 原文優先</strong>：01 正文、02 時序、03 學習單要逐字收錄。不得改寫、潤飾或「簡化」原文。</li>
+<li><strong>R-C2 不得捏造</strong>：原文件沒有的內容，只能依 <code>spec.md</code> §8 的規則補擬，並在資料中標示 <code>src: &#39;new&#39;</code> 與依據（<code>basis</code>）。</li>
+<li><strong>R-C3 標示來源</strong>：每一題都要記錄依據文件與段落；教師端要能看到「原文／補擬」。</li>
+<li><strong>R-C4 證據地位</strong>：每件素材必須標示 <code>real</code>（實拍）、<code>model</code>（模型示意）或 <code>figure</code>（示意圖）。模擬不得被描述為證據。</li>
+<li><strong>R-C5 內容邊界</strong>：遵守 <code>spec.md</code> §3.3（C-1～C-5）。寫到能量、暗紋、波動性結論時，逐條自我檢查。</li>
+<li><strong>R-C6 學生端不放答案</strong>：參考答案、成功規準只出現在教師端。</li>
+<li><strong>R-C7 姓名與版權</strong>：網站頁面只能出現作者「吳三曼」。其他人名、學校、單位名稱與第三方版權資訊不得出現在頁面上；依授權必須保留的署名一律放在 <code>THIRD_PARTY_NOTICES.md</code>。</li>
+</ul>
+<h2 id="s5">3. 工程守則（程式品質）</h2><ul>
+<li><strong>R-E1 零依賴</strong>：不得引入外部套件、CDN、框架或建置工具。需要的功能自己寫。</li>
+<li><strong>R-E2 可離線</strong>：使用 classic script；所有字型、圖片放在 <code>assets/</code>。</li>
+<li><strong>R-E3 資料與畫面分離</strong>：內容只寫在 <code>js/data/</code>；不得把教材文字硬寫在頁面程式裡。</li>
+<li><strong>R-E4 共用元件</strong>：選擇題、畫板、追問面板、修訂區等共用元件集中寫在 <code>js/core/components.js</code>；新增題型前先找可重用的元件，不重複實作。</li>
+<li><strong>R-E5 模擬介面一致</strong>：<code>mount(el, opts)</code> 必須回傳 <code>{ destroy(), getState() }</code>；<code>destroy()</code> 要取消動畫、移除監聽。</li>
+<li><strong>R-E6 清理</strong>：所有計時器、動畫、模擬都要登記到 <code>App.cleanups</code>，換頁時釋放。</li>
+<li><strong>R-E7 顏色與尺寸</strong>：只用 CSS 變數；新增元件要同時支援淺色、深色與手機寬度。</li>
+<li><strong>R-E8 輸出安全</strong>：使用者輸入要轉義後再放進 HTML；不得用 <code>innerHTML</code> 插入未轉義的使用者文字。</li>
+<li><strong>R-E9 命名</strong>：檔名用英文小寫加連字號；資料 id 一律依此規則：學習單 <code>L{節}Q{題}</code>（如 <code>L2Q4</code>）、步驟 <code>{節}-{序}</code>（如 <code>2-7</code>）、知識節點 <code>N{兩位數}</code>（如 <code>N02</code>）。</li>
+<li><strong>R-E10 小步提交</strong>：每個提交只做一件事；訊息用繁體中文寫「做了什麼、為什麼」。</li>
+</ul>
+<h2 id="s6">4. AI 功能守則</h2><ul>
+<li><strong>R-A1</strong> AI 只追問、不代答；每次 1 個主問題、最多 3 句。</li>
+<li><strong>R-A2</strong> 預測階段不揭答案、觀察階段不解釋，解釋階段才查核證據。</li>
+<li><strong>R-A3</strong> 送給語言模型的資料不得包含參考答案或學生姓名。</li>
+<li><strong>R-A4</strong> 不得把付費 AI 服務設為必要功能；離線規則式追問必須能獨立運作。</li>
+<li><strong>R-A5</strong> 轉教師條件依 <code>spec.md</code> F-AI-04，使用「連續」計數。</li>
+</ul>
+<h2 id="s7">5. 安全與隱私守則</h2><ul>
+<li><strong>R-S1</strong> 只用學生代碼，不收集姓名、帳號或其他個人資料。</li>
+<li><strong>R-S2</strong> 學習紀錄只存在使用者瀏覽器；不得新增上傳功能。</li>
+<li><strong>R-S3</strong> 教師密語只是區隔，不得宣稱為資安保護。</li>
+<li><strong>R-S4</strong> 不得把金鑰、密碼、個人信箱寫進程式或提交紀錄。</li>
+<li><strong>R-S5</strong> 下載外部素材前確認授權；需署名者寫入 <code>THIRD_PARTY_NOTICES.md</code>。</li>
+</ul>
+<h2 id="s8">6. 驗證守則（Definition of Done）</h2><p>一個規格項目要同時滿足以下條件，才能在 <code>progress.md</code> 標為「完成」：</p>
+<table>
+<thead>
+<tr>
+<th>檢查</th>
+<th>方法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>語法</td>
+<td>每個修改過的 <code>.js</code> 跑 <code>node --check</code></td>
+</tr>
+<tr>
+<td>功能</td>
+<td>在瀏覽器實際操作該功能，或以腳本模擬點擊與輸入</td>
+</tr>
+<tr>
+<td>全站巡檢</td>
+<td>走過所有路由：無 JavaScript 錯誤、無 <code>null</code>／<code>undefined</code>／<code>[object</code> 字樣</td>
+</tr>
+<tr>
+<td>題庫</td>
+<td>動到題目時跑 <code>node tools/gen-qbank.js</code>，必須「驗證通過」</td>
+</tr>
+<tr>
+<td>響應式</td>
+<td>375 px 與 768 px 寬度無水平溢出</td>
+</tr>
+<tr>
+<td>深色模式</td>
+<td>新元件在深色模式下可讀</td>
+</tr>
+<tr>
+<td>內容比對</td>
+<td>動到 01／02／03 內容時，跑逐段比對</td>
+</tr>
+<tr>
+<td>紀錄</td>
+<td><code>progress.md</code> 寫下驗證結果（數字、頁數、通過或失敗）</td>
+</tr>
+</tbody></table>
+<p>測試失敗時要照實記錄，不得改寫成「大致完成」。</p>
+<h2 id="s9">7. 禁止事項（任何情況都不能做）</h2><ol>
+<li>不經使用者同意，刪除或覆寫使用者的檔案與資料。</li>
+<li>在網站頁面放上吳三曼以外的姓名或第三方版權資訊。</li>
+<li>引入外部套件、CDN 或付費服務。</li>
+<li>讓學生端看到參考答案或成功規準。</li>
+<li>讓 AI 直接給出可繳交的答案。</li>
+<li>宣稱完成但沒有驗證。</li>
+<li>自行擴充 <code>spec.md</code> 沒有的功能（可以在 <code>progress.md</code> 的「建議」區提出）。</li>
+<li>推送前沒有跑全站巡檢與題庫驗證。</li>
+</ol>
+<h2 id="s10">8. 需要停下來問使用者的情況</h2><ul>
+<li>原始文件與規格互相矛盾，或原始文件本身前後不一致。</li>
+<li>要刪除功能、改變資料結構或改變網址。</li>
+<li>需要使用者帳號、密碼或付費資源。</li>
+<li>授權不明的素材。</li>
+<li>預估工作量明顯超過原本的計畫。</li>
+</ul>
+<h2 id="s11">9. 回報格式</h2><p>每次收工的回報包含：</p>
+<ol>
+<li><strong>做了什麼</strong>（對應規格編號）</li>
+<li><strong>怎麼驗證的</strong>（方法與結果數字）</li>
+<li><strong>沒做完或有疑慮的地方</strong></li>
+<li><strong>下一步</strong>（與 <code>progress.md</code> 一致）</li>
+</ol>
+<h2 id="s12">10. 子代理分工建議</h2><table>
+<thead>
+<tr>
+<th>子代理</th>
+<th>負責</th>
+<th>交付</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>內容代理</td>
+<td>把原始文件轉成 <code>js/data/</code> 資料檔</td>
+<td>資料檔＋逐段比對結果</td>
+</tr>
+<tr>
+<td>模擬代理</td>
+<td><code>js/sims/</code> 各模擬</td>
+<td>模擬檔＋獨立測試頁＋介面說明</td>
+</tr>
+<tr>
+<td>介面代理</td>
+<td>頁面與元件</td>
+<td>頁面檔＋截圖</td>
+</tr>
+<tr>
+<td>稽核代理（唯讀）</td>
+<td>比對原始文件與平台的落差</td>
+<td>依嚴重度排序的差異清單</td>
+</tr>
+</tbody></table>
+<p>子代理只能改自己負責的目錄；整合與最終驗證由主代理負責。</p>
+<p>© 2026 吳三曼</p>
+</article></div></div></main>
+<footer>© 2026 吳三曼　版權所有</footer></body></html>

@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>spec.md 規格｜數位學習平台開發規範文件</title>
+<meta name="description" content="以 Agentic Coding 開發數位學習平台的三份規範文件：spec.md、agent.md、progress.md。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233346d3'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--s2:#eef2f8;--text:#172033;--muted:#5b6478;--line:#dde3ee;--accent:#3346d3;--accent2:#0e9aa7;--warm:#e0663a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1220;--surface:#151c2e;--s2:#1c2540;--text:#e7ebf5;--muted:#9aa4bd;--line:#29334f;--accent:#8c9bff;--accent2:#43d1dc;--warm:#ff9a6e;color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+a{color:var(--accent)}code{font-family:ui-monospace,Consolas,monospace;background:var(--s2);padding:1px 6px;border-radius:5px;font-size:.88em}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:12px clamp(16px,4vw,40px);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:grid;place-items:center;font-weight:800}
+.top b{font-size:1rem}.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}.top nav a{padding:6px 12px;border-radius:9px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.9rem}.top nav a.on,.top nav a:hover{background:var(--s2);color:var(--text)}
+.wrap{max-width:1160px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 60px}
+.hero{border-radius:22px;padding:clamp(26px,5vw,56px);color:#fff;background:radial-gradient(900px 380px at 0% 0%,#5a6cff,transparent 60%),radial-gradient(700px 360px at 100% 100%,#0fb4c2,transparent 55%),#121a3a;position:relative;overflow:hidden}
+.hero .k{letter-spacing:.2em;font-size:.8rem;font-weight:700;opacity:.85}.hero h1{font-size:clamp(1.9rem,4.6vw,3.1rem);margin:.25em 0 .2em;line-height:1.25}.hero p{max-width:720px;opacity:.92;font-size:1.05rem}
+.hero code{background:rgba(255,255,255,.15);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.btn.pri{background:var(--warm);border-color:transparent;color:#fff}.hero .btn:not(.pri){background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 24px rgba(20,30,60,.06);display:flex;flex-direction:column;gap:8px}
+.card .n{font-size:1.8rem;color:var(--accent)}.card h2{margin:0;font-family:ui-monospace,Consolas,monospace;font-size:1.3rem}.card .zh{font-weight:800;color:var(--accent2)}.card .q{font-weight:700}.card p{margin:0;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:14px}.flow div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem}.flow b{display:block;color:var(--accent)}
+h2.sec{margin-top:36px}
+.doc{display:grid;grid-template-columns:240px minmax(0,1fr);gap:30px;align-items:start}
+.toc{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;font-size:.88rem;border-left:2px solid var(--line);padding-left:12px}
+.toc a{display:block;text-decoration:none;color:var(--muted);padding:3px 0}.toc a.h3{padding-left:12px;font-size:.84rem}.toc a:hover{color:var(--accent)}
+.md{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,40px);min-width:0}
+.md h1{font-size:1.9rem;margin-top:0}.md h2{margin-top:2em;padding-bottom:.3em;border-bottom:2px solid var(--line)}.md h3{margin-top:1.5em}
+.md blockquote{margin:0 0 1em;padding:10px 16px;border-left:4px solid var(--accent2);background:var(--s2);border-radius:0 10px 10px 0;color:var(--muted)}.md blockquote p{margin:.2em 0}
+.md table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:.92rem;display:block;overflow-x:auto}.md th,.md td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}.md th{background:var(--s2)}
+.md pre{background:#0f1529;color:#e3e8ff;padding:14px 16px;border-radius:12px;overflow-x:auto}.md pre code{background:none;color:inherit;padding:0}
+.md hr{border:0;border-top:1px dashed var(--line);margin:24px 0}.md li{margin:3px 0}.md input[type=checkbox]{margin-right:6px}
+.dl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px;border-top:1px solid var(--line)}
+@media (max-width:900px){.doc{grid-template-columns:1fr}.toc{position:static;max-height:none;border-left:0;padding:0;display:none}}
+@media print{.top,.toc,.dl,footer{display:none}.doc{display:block}.md{border:0;padding:0}}
+</style></head><body>
+<header class="top"><a class="logo" href="index.html" aria-label="首頁">A</a><b>數位學習平台開發規範文件</b>
+<nav><a href="index.html" class="">首頁</a><a href="spec.html" class="on">spec.md</a><a href="agent.html" class="">agent.md</a><a href="progress.html" class="">progress.md</a><a href="platform/index.html">平台</a></nav></header>
+<main class="wrap"><div class="doc"><nav class="toc" aria-label="本文目錄"><b>spec.md　規格</b><a class="h2" href="#s2">0. 給 agent 的閱讀方式</a><a class="h2" href="#s3">1. 產品目標</a><a class="h3" href="#s4">1.1 一句話描述</a><a class="h3" href="#s5">1.2 成功標準</a><a class="h3" href="#s6">1.3 非目標（不做）</a><a class="h2" href="#s7">2. 使用者與情境</a><a class="h2" href="#s8">3. 內容規格</a><a class="h3" href="#s9">3.1 內容來源（不可更動的原始依據）</a><a class="h3" href="#s10">3.2 單元結構</a><a class="h3" href="#s11">3.3 內容邊界（全平台必須遵守）</a><a class="h2" href="#s12">4. 功能規格</a><a class="h3" href="#s13">4.1 課程頁（F-LES）</a><a class="h3" href="#s14">4.2 學習單題型（F-WS）</a><a class="h3" href="#s15">4.3 ACT01 數位活動（F-ACT，依 08）</a><a class="h3" href="#s16">4.4 AI 追問（F-AI，依 02、08、10）</a><a class="h3" href="#s17">4.5 互動模擬（F-SIM，依 07A、07B）</a><a class="h3" href="#s18">4.6 評量（F-TST，依 06）</a><a class="h3" href="#s19">4.7 學習紀錄（F-REC，依 08）</a><a class="h3" href="#s20">4.8 教師端（F-TCH）</a><a class="h2" href="#s21">5. 介面規格（UI）</a><a class="h2" href="#s22">6. 技術規格</a><a class="h3" href="#s23">6.1 預定目錄結構</a><a class="h2" href="#s24">7. 品質與驗收規格</a><a class="h2" href="#s25">8. 原文件缺漏的處理規則</a><a class="h2" href="#s26">9. 文件對照矩陣（預定落點）</a><a class="h2" href="#s27">10. 預定交付物</a><a class="h2" href="#s28">11. 變更紀錄</a></nav>
+<div><div class="dl"><a class="btn" href="spec.md" download>⤓ 下載 spec.md</a><a class="btn" href="javascript:print()">🖨 列印</a></div><article class="md"><h1 id="s1">spec.md｜規格</h1><blockquote>
+<p>數位學習平台開發規範文件之一。本文件定義「要做出什麼」。<br>預定開發的平台：高一物理「干涉與繞射」線上互動教材<br>作者：吳三曼｜版本：v1.0（開工前定稿）｜日期：2026-12-01</p>
+</blockquote>
+<hr>
+<h2 id="s2">0. 給 agent 的閱讀方式</h2><ul>
+<li>本文件是<strong>唯一的需求來源</strong>。agent 不得自行增加本文件沒有的功能，也不得刪減本文件列出的功能。</li>
+<li>規格中的每一項都有編號（例如 <code>F-ACT-03</code>）。實作、測試與 <code>progress.md</code> 的紀錄都必須引用這些編號。</li>
+<li>規格內容與原始教學文件衝突時，以原始教學文件為準，並在 <code>progress.md</code> 的「待確認事項」記下差異。</li>
+<li>本規格在開工前定稿；開發中若要變更，必須先更新本文件的版本與變更紀錄（§11），再動手實作。</li>
+<li>怎麼做事看 <code>agent.md</code>；做到哪裡看 <code>progress.md</code>。</li>
+</ul>
+<hr>
+<h2 id="s3">1. 產品目標</h2><h3 id="s4">1.1 一句話描述</h3><p>開發一個可離線使用的網頁教材。學生依「預測 → 觀察 → 解釋 → CER → 修訂」的循環，以真實照片為證據、以互動模擬為解釋工具，理解光的干涉與繞射，並完成可交給老師的學習紀錄。</p>
+<h3 id="s5">1.2 成功標準</h3><table>
+<thead>
+<tr>
+<th>編號</th>
+<th>標準</th>
+<th>驗證方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>G-1</td>
+<td>10 份原始教學文件的內容都有落點，不遺漏、不失真</td>
+<td>文件對照矩陣（§9）＋逐段比對腳本</td>
+</tr>
+<tr>
+<td>G-2</td>
+<td>三節課（各 50 分鐘）的學生活動都能在平台上完成</td>
+<td>端對端流程測試</td>
+</tr>
+<tr>
+<td>G-3</td>
+<td>評量題數、配分、認知層次符合雙向細目表</td>
+<td><code>tools/gen-qbank.js</code> 驗證通過</td>
+</tr>
+<tr>
+<td>G-4</td>
+<td>電腦、平板、手機都能使用，沒有版面溢出</td>
+<td>375／768／桌機寬度檢查</td>
+</tr>
+<tr>
+<td>G-5</td>
+<td>不需付費服務；不需安裝；可離線開啟</td>
+<td>斷網測試</td>
+</tr>
+<tr>
+<td>G-6</td>
+<td>公開網站上線，所有頁面無錯誤</td>
+<td>線上巡檢全部路由</td>
+</tr>
+</tbody></table>
+<h3 id="s6">1.3 非目標（不做）</h3><ul>
+<li>不做帳號系統、伺服器資料庫或雲端同步。</li>
+<li>不推導條紋間距、膜厚等公式；課堂主流程不掃描參數。</li>
+<li>不使用需要付費或金鑰的 AI 服務作為必要功能。</li>
+<li>不在網站頁面顯示第三方姓名或版權資訊（需署名的授權資訊另存於儲存庫的 <code>THIRD_PARTY_NOTICES.md</code>）。</li>
+</ul>
+<hr>
+<h2 id="s7">2. 使用者與情境</h2><table>
+<thead>
+<tr>
+<th>角色</th>
+<th>需求</th>
+<th>主要頁面</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>學生</td>
+<td>依序完成三節課的預測、觀察、解釋與修訂；作答自動保存；下載紀錄交件</td>
+<td>首頁、三節課、評量、統整</td>
+</tr>
+<tr>
+<td>教師</td>
+<td>依教案授課；查看參考答案、成功規準、學習困難；匯入全班紀錄；投影</td>
+<td>教師端</td>
+</tr>
+<tr>
+<td>共用設備的班級</td>
+<td>一台電腦多位學生輪流使用，用完清除</td>
+<td>登入、清除本機紀錄</td>
+</tr>
+</tbody></table>
+<p><strong>課堂情境</strong>：一般教室、兩人一機、個別作答。AI 與實體示範都是選用；沒有設備時用紙本圖卡與備援頁，仍先預測再揭圖。</p>
+<hr>
+<h2 id="s8">3. 內容規格</h2><h3 id="s9">3.1 內容來源（不可更動的原始依據）</h3><table>
+<thead>
+<tr>
+<th>編號</th>
+<th>文件</th>
+<th>平台用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01</td>
+<td>核心教材文本開發表</td>
+<td>4 個知識節點正文（逐字收錄）</td>
+</tr>
+<tr>
+<td>02</td>
+<td>單元教案與教學指引</td>
+<td>三節課時序、學習目標 G1–G4、教師指引</td>
+</tr>
+<tr>
+<td>03</td>
+<td>紙本學習單開發表（雙狹縫）</td>
+<td>第 2 節 Q1–Q6（原文）</td>
+</tr>
+<tr>
+<td>04</td>
+<td>延伸學習資源</td>
+<td>延伸學習頁</td>
+</tr>
+<tr>
+<td>05</td>
+<td>核心教學題目</td>
+<td>7 張題卡的成功規準</td>
+</tr>
+<tr>
+<td>06</td>
+<td>評量雙向細目表</td>
+<td>前測、隨堂、後測規格</td>
+</tr>
+<tr>
+<td>07A</td>
+<td>多模態素材清單</td>
+<td>照片、模擬清單與用途</td>
+</tr>
+<tr>
+<td>07B</td>
+<td>多模態需求腳本</td>
+<td>比較圖、36 秒動畫、繩波模擬參數</td>
+</tr>
+<tr>
+<td>08</td>
+<td>數位教材整合規劃表</td>
+<td>ACT01 頁面、AI 規則、紀錄欄位、驗收</td>
+</tr>
+<tr>
+<td>10</td>
+<td>常見學習困難與引導策略</td>
+<td>L1–L3 分層提示</td>
+</tr>
+</tbody></table>
+<h3 id="s10">3.2 單元結構</h3><pre><code>首頁 ─ 前測 ─ 第1節 ─ 第2節 ─ 第3節 ─ 單元統整 ─ 後測 ─ 延伸學習
+                                      └─ 教師端（教案、答案、困難、細目表、紀錄、AI 設定、檢核）
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>節</th>
+<th>標題</th>
+<th>知識節點</th>
+<th>核心問題</th>
+<th>目標</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>波的疊加與水波干涉</td>
+<td>01</td>
+<td>波如何疊加？</td>
+<td>G1、G4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>光的雙狹縫干涉</td>
+<td>02</td>
+<td>亮暗紋如何形成？</td>
+<td>G2、G4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>光的繞射與生活應用</td>
+<td>03、04</td>
+<td>何以支持波動性？</td>
+<td>G3、G4</td>
+</tr>
+</tbody></table>
+<h3 id="s11">3.3 內容邊界（全平台必須遵守）</h3><ul>
+<li>C-1 只做定性解釋。</li>
+<li>C-2 水波是類比，光學實拍才是光的證據。</li>
+<li>C-3 「位移相消」不等於能量消失；暗紋不等於沒有光到達；波動性證據不等於否定粒子性。</li>
+<li>C-4 光碟屬於週期結構繞射，不是薄膜干涉；結構色可能同時涉及干涉、繞射與散射。</li>
+<li>C-5 每件素材標示「實拍／模型示意／示意圖」。</li>
+</ul>
+<hr>
+<h2 id="s12">4. 功能規格</h2><h3 id="s13">4.1 課程頁（F-LES）</h3><table>
+<thead>
+<tr>
+<th>編號</th>
+<th>需求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F-LES-01</td>
+<td>每節由多個步驟組成，類型包含：情境簡報、閱讀、學習單、素材觀察、修訂、分類、ACT01、AI 查核、隨堂測驗</td>
+</tr>
+<tr>
+<td>F-LES-02</td>
+<td>頂部步驟列顯示目前步驟與完成狀態；側欄顯示全單元進度</td>
+</tr>
+<tr>
+<td>F-LES-03</td>
+<td>預測題送出後鎖定；需要預測的觀察素材在送出前以遮罩隱藏（先預測再觀察）</td>
+</tr>
+<tr>
+<td>F-LES-04</td>
+<td>每節開頭可修訂上一節的 CER，修訂前後稿都保存</td>
+</tr>
+<tr>
+<td>F-LES-05</td>
+<td>完成一節學習單後頒發徽章，並提示下載紀錄</td>
+</tr>
+</tbody></table>
+<h3 id="s14">4.2 學習單題型（F-WS）</h3><table>
+<thead>
+<tr>
+<th>編號</th>
+<th>題型</th>
+<th>要點</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F-WS-01</td>
+<td>預測</td>
+<td>選項＋理由（可含畫板）；送出後鎖定</td>
+</tr>
+<tr>
+<td>F-WS-02</td>
+<td>三格作圖</td>
+<td>同向與等大反向兩組案例各三個時刻；附即時回饋小題，答錯可再試</td>
+</tr>
+<tr>
+<td>F-WS-03</td>
+<td>解釋</td>
+<td>初稿 → AI 追問（選用）→ 修訂＋修訂理由；顯示關鍵要素覆蓋供自我檢核</td>
+</tr>
+<tr>
+<td>F-WS-04</td>
+<td>CER</td>
+<td>分欄：主張、證據、推理</td>
+</tr>
+<tr>
+<td>F-WS-05</td>
+<td>選點紀錄</td>
+<td>從水波模擬帶入觀察點振幅，學生判斷腹線或節線</td>
+</tr>
+<tr>
+<td>F-WS-06</td>
+<td>屏幕預測與觀察</td>
+<td>畫板（深色＝暗）、資料來源勾選、兩個特徵</td>
+</tr>
+<tr>
+<td>F-WS-07</td>
+<td>光路點選</td>
+<td>在薄膜剖面點選兩路反射光</td>
+</tr>
+<tr>
+<td>F-WS-08</td>
+<td>拖曳分類</td>
+<td>電腦可拖曳；手機「點選項目→點類別」</td>
+</tr>
+<tr>
+<td>F-WS-09</td>
+<td>統整論證</td>
+<td>兩項證據＋來源、模型比較、適用範圍、反思與 AI 採納理由</td>
+</tr>
+</tbody></table>
+<p>學生端<strong>不顯示</strong>成功規準與參考答案（05：提供學生時請移除），改為自我檢核提問。</p>
+<h3 id="s15">4.3 ACT01 數位活動（F-ACT，依 08）</h3><table>
+<thead>
+<tr>
+<th>編號</th>
+<th>需求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F-ACT-01</td>
+<td>四區版面：①教材與模型（正文／實拍／模型分頁）②我的初稿 ③AI 追問 ④我的修訂；窄螢幕依 ①→④ 上下排列</td>
+</tr>
+<tr>
+<td>F-ACT-02</td>
+<td>進入條件：Q1–Q3 與惠更斯原理閱讀完成；未完成時列出項目與前往連結</td>
+</tr>
+<tr>
+<td>F-ACT-03</td>
+<td>切換分頁不清除作答</td>
+</tr>
+<tr>
+<td>F-ACT-04</td>
+<td>初稿各欄完整才可按「請 AI 追問」；否則按鈕停用並提示「請先完成選項與解釋」</td>
+</tr>
+<tr>
+<td>F-ACT-05</td>
+<td>初稿與修訂分別保存；完成後可下載；紀錄標記 <code>activity: ACT01</code></td>
+</tr>
+</tbody></table>
+<h3 id="s16">4.4 AI 追問（F-AI，依 02、08、10）</h3><table>
+<thead>
+<tr>
+<th>編號</th>
+<th>需求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F-AI-01</td>
+<td>只在解釋類題目、完成初稿後啟用；可收合、可略過；略過不影響完成活動</td>
+</tr>
+<tr>
+<td>F-AI-02</td>
+<td>每次 1 個主問題、最多 3 句；不提供可直接繳交的答案</td>
+</tr>
+<tr>
+<td>F-AI-03</td>
+<td>學生索取答案時，改為引導回到自己的觀察</td>
+</tr>
+<tr>
+<td>F-AI-04</td>
+<td>偵測迷思後依 10 給 L1、L2；<strong>連續</strong>兩層仍卡同一錯誤、同一關鍵證據連續缺漏、或證據來源衝突時，標記「轉教師」</td>
+</tr>
+<tr>
+<td>F-AI-05</td>
+<td>預設離線規則式追問（免費）；可設定相容 OpenAI 格式的免費本機模型；失敗自動退回離線</td>
+</tr>
+<tr>
+<td>F-AI-06</td>
+<td>送給模型的資料：題目、學生作答、操作紀錄、教材內容；<strong>不送參考答案</strong></td>
+</tr>
+<tr>
+<td>F-AI-07</td>
+<td>階段界線：預測不揭答案、觀察不解釋、解釋階段才查核證據</td>
+</tr>
+</tbody></table>
+<h3 id="s17">4.5 互動模擬（F-SIM，依 07A、07B）</h3><table>
+<thead>
+<tr>
+<th>編號</th>
+<th>模擬</th>
+<th>關鍵規格</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F-SIM-01</td>
+<td>繩波疊加</td>
+<td>脈衝高度 A／B：−1.5～+1.5，步進 0.1，初值 +1；全寬 20%；波速每秒 5% 畫面寬；起點 25%／75%；P 在 50%；縱軸固定 −3～+3；調整即重置；同向／反向／播放／暫停／重設</td>
+</tr>
+<tr>
+<td>F-SIM-02</td>
+<td>36 秒動畫</td>
+<td>5 個鏡頭（0–6／6–14／14–20／20–28／28–36 秒）、旁白即字幕、重疊定格 2 秒、「新案例」標示、結尾總結字</td>
+</tr>
+<tr>
+<td>F-SIM-03</td>
+<td>水波干涉</td>
+<td>俯視與 3D；點選放置觀察點，顯示兩個週期的位移紀錄與振幅；可顯示腹線／節線</td>
+</tr>
+<tr>
+<td>F-SIM-04</td>
+<td>M02 次波模型</td>
+<td>播放、暫停、重置、選 B／D；只呈現兩列波與疊加的振動，不寫結論</td>
+</tr>
+<tr>
+<td>F-SIM-05</td>
+<td>雙狹縫理想模型</td>
+<td>主流程鎖定 632.8 nm；進階模式開放波長、縫距、屏距、白光</td>
+</tr>
+<tr>
+<td>F-SIM-06</td>
+<td>單狹縫繞射</td>
+<td>條紋＋強度曲線；可與雙狹縫比較；進階模式開放縫寬</td>
+</tr>
+<tr>
+<td>F-SIM-07</td>
+<td>薄膜干涉</td>
+<td>逐步顯示兩路反射光；膜厚漸變色帶；相位差數值列為延伸</td>
+</tr>
+</tbody></table>
+<p>所有模擬：標示「模型示意｜非實拍」；自適應寬度與高解析螢幕；頁面隱藏時暫停；無法執行時顯示靜態備援圖。</p>
+<h3 id="s18">4.6 評量（F-TST，依 06）</h3><table>
+<thead>
+<tr>
+<th>評量</th>
+<th>題數</th>
+<th>總分</th>
+<th>時間</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>前測</td>
+<td>14</td>
+<td>30</td>
+<td>25～30 分</td>
+</tr>
+<tr>
+<td>隨堂第 1／2／3 節</td>
+<td>各 7</td>
+<td>各 15</td>
+<td>10～12 分</td>
+</tr>
+<tr>
+<td>後測</td>
+<td>14</td>
+<td>30</td>
+<td>25～30 分</td>
+</tr>
+</tbody></table>
+<ul>
+<li>F-TST-01 題目資料包含：題號、配分、認知層次、細目表列名；題組每小題 1 分。</li>
+<li>F-TST-02 交卷後自動計分、逐題解析、依細目表列與認知層次顯示達成率。</li>
+<li>F-TST-03 前測與後測不可重作；隨堂可重作（前次分數留在操作紀錄）。</li>
+</ul>
+<h3 id="s19">4.7 學習紀錄（F-REC，依 08）</h3><table>
+<thead>
+<tr>
+<th>編號</th>
+<th>需求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F-REC-01</td>
+<td>以學生代碼登入，不需姓名；紀錄存於瀏覽器，重新整理可續作</td>
+</tr>
+<tr>
+<td>F-REC-02</td>
+<td>欄位：學生代碼、活動／題號、初稿、修訂、操作紀錄、AI 對話與提示歷程、轉教師標記、時間、教材版本</td>
+</tr>
+<tr>
+<td>F-REC-03</td>
+<td>下載 JSON、CSV、HTML</td>
+</tr>
+<tr>
+<td>F-REC-04</td>
+<td>共用設備可清除本機紀錄（先提示下載）</td>
+</tr>
+<tr>
+<td>F-REC-05</td>
+<td>教師端可匯入多份 JSON，合併檢視並匯出 CSV；資料不上傳</td>
+</tr>
+</tbody></table>
+<h3 id="s20">4.8 教師端（F-TCH）</h3><p>教案總覽、分節指引、參考答案（標示原文或補擬）、學習困難（標示原件或自編）、雙向細目表、學習紀錄、AI 設定、交付檢核清單、投影模式。</p>
+<hr>
+<h2 id="s21">5. 介面規格（UI）</h2><table>
+<thead>
+<tr>
+<th>編號</th>
+<th>需求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>UI-01</td>
+<td>側欄導覽（手機改為抽屜）＋頂部麵包屑；深色模式</td>
+</tr>
+<tr>
+<td>UI-02</td>
+<td>色彩以 CSS 變數定義，淺色與深色兩組</td>
+</tr>
+<tr>
+<td>UI-03</td>
+<td>斷點：≤640（手機）、≤960（側欄收合）、≤1080（雙欄改單欄）</td>
+</tr>
+<tr>
+<td>UI-04</td>
+<td>卡片網格依內容寬度自適應（auto-fit）</td>
+</tr>
+<tr>
+<td>UI-05</td>
+<td>即時回饋使用四種狀態：good／warn／bad／info</td>
+</tr>
+<tr>
+<td>UI-06</td>
+<td>首頁浮水印「1127AIark San Man-Wu」，淡色草寫字體，不攔截點擊</td>
+</tr>
+<tr>
+<td>UI-07</td>
+<td>鍵盤可操作；尊重「減少動態效果」設定</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="s22">6. 技術規格</h2><p>以下為開工前決定的技術選型與架構，開發中不得任意更換。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>規定</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>技術</td>
+<td>純 HTML／CSS／JavaScript；<strong>不得</strong>使用外部套件或 CDN</td>
+</tr>
+<tr>
+<td>腳本</td>
+<td>classic script（非 ES module），以便直接開啟檔案也能運作</td>
+</tr>
+<tr>
+<td>資料與畫面分離</td>
+<td>內容放 <code>js/data/</code>，畫面元件放 <code>js/core/</code>、<code>js/pages/</code>，模擬放 <code>js/sims/</code></td>
+</tr>
+<tr>
+<td>模擬介面</td>
+<td><code>Sims.&lt;name&gt;.mount(el, opts) → { destroy(), getState() }</code>；<code>opts.log(action, detail)</code> 寫入操作紀錄</td>
+</tr>
+<tr>
+<td>路由</td>
+<td>hash 路由：<code>#/home</code>、<code>#/lesson/L1/1-3</code>、<code>#/test/pre</code>、<code>#/teacher/plan</code> 等</td>
+</tr>
+<tr>
+<td>儲存</td>
+<td>localStorage；鍵名以專案前綴命名，避免與同網域其他網站衝突</td>
+</tr>
+<tr>
+<td>字型</td>
+<td>系統字型；浮水印字體存於本機</td>
+</tr>
+<tr>
+<td>部署</td>
+<td>GitHub Pages；推送 <code>main</code> 後由 GitHub Actions 驗證題庫並發布</td>
+</tr>
+</tbody></table>
+<h3 id="s23">6.1 預定目錄結構</h3><pre><code>platform/
+├─ index.html
+├─ css/style.css、sims.css
+├─ js/core/      ui、store、tutor、components
+├─ js/data/      content、worksheets、questions、assets、figs、teacher
+├─ js/sims/      common、rope、superpose-anim、water、doubleslit、singleslit、thinfilm
+├─ js/pages/     lesson、act01、test、home、teacher
+└─ assets/       img、fonts
+tools/gen-qbank.js   題庫驗證與題庫文件產生
+</code></pre>
+<hr>
+<h2 id="s24">7. 品質與驗收規格</h2><table>
+<thead>
+<tr>
+<th>編號</th>
+<th>驗收情境（含 08 驗收）</th>
+<th>預期結果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A-01</td>
+<td>正常操作</td>
+<td>實拍可放大；模型可播放、暫停、重置、選 B／D；切換素材不清除作答</td>
+</tr>
+<tr>
+<td>A-02</td>
+<td>Q4 未填完整</td>
+<td>AI 按鈕停用並提示；原稿仍可編輯保存</td>
+</tr>
+<tr>
+<td>A-03</td>
+<td>索取答案、提示後仍卡住</td>
+<td>不代答；連續兩層仍卡時轉教師，保留原稿與歷程</td>
+</tr>
+<tr>
+<td>A-04</td>
+<td>斷網或 AI 逾時</td>
+<td>正文與模型可用；AI 失敗可重試或略過；仍能完成活動</td>
+</tr>
+<tr>
+<td>A-05</td>
+<td>重新開啟、下載資料</td>
+<td>作答保留；下載含初稿與修訂，可依 ACT01／Q4 對回</td>
+</tr>
+<tr>
+<td>A-06</td>
+<td>全路由巡檢</td>
+<td>所有頁面無 JavaScript 錯誤、無 <code>null</code>／<code>undefined</code> 字樣</td>
+</tr>
+<tr>
+<td>A-07</td>
+<td>手機 375 px</td>
+<td>無水平溢出；側欄可開關</td>
+</tr>
+<tr>
+<td>A-08</td>
+<td>題庫驗證</td>
+<td>五份評量題數、配分、層次符合 06</td>
+</tr>
+<tr>
+<td>A-09</td>
+<td>內容比對</td>
+<td>01 正文、02 時序、03 答案逐段與原文相符</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="s25">8. 原文件缺漏的處理規則</h2><p>開工前分析 10 份文件時，發現以下內容原文件沒有提供，處理規則如下：</p>
+<table>
+<thead>
+<tr>
+<th>缺漏</th>
+<th>規則</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 1、3 節學習單題目（02 只有描述）</td>
+<td>依 02、05 補擬，標示「補擬（待覆核）」</td>
+</tr>
+<tr>
+<td>評量題目（06 只有規格）</td>
+<td>依 06 補擬，必須通過 A-08</td>
+</tr>
+<tr>
+<td>07A 照片與模擬檔未附</td>
+<td>照片依 07A 來源取得；模擬依 07A、07B 規格自製</td>
+</tr>
+<tr>
+<td>10 只有三份提示範例</td>
+<td>其餘困難的提示階梯自編，教師端標示「自編」</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="s26">9. 文件對照矩陣（預定落點）</h2><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>平台落點</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01</td>
+<td>各節閱讀步驟、單元統整概念地圖</td>
+</tr>
+<tr>
+<td>02</td>
+<td>全部時序骨架、教師端教案與指引、AI 階段規則</td>
+</tr>
+<tr>
+<td>03</td>
+<td>第 2 節 Q1–Q6、教師端參考答案</td>
+</tr>
+<tr>
+<td>04</td>
+<td>延伸學習頁</td>
+</tr>
+<tr>
+<td>05</td>
+<td>各檢核頁、教師端成功規準</td>
+</tr>
+<tr>
+<td>06</td>
+<td>前測、隨堂、後測、教師端細目表</td>
+</tr>
+<tr>
+<td>07A</td>
+<td>素材、素材說明頁、模擬清單</td>
+</tr>
+<tr>
+<td>07B</td>
+<td>第 1 節動畫、繩波模擬、比較圖</td>
+</tr>
+<tr>
+<td>08</td>
+<td>ACT01、AI 追問、學習紀錄、驗收</td>
+</tr>
+<tr>
+<td>10</td>
+<td>卡關提示、AI 提示階梯、教師端學習困難</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="s27">10. 預定交付物</h2><table>
+<thead>
+<tr>
+<th>交付物</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>platform/</code></td>
+<td>可執行的網頁教材</td>
+</tr>
+<tr>
+<td><code>spec.md</code>、<code>agent.md</code>、<code>progress.md</code></td>
+<td>開發規範文件（本套）</td>
+</tr>
+<tr>
+<td><code>THIRD_PARTY_NOTICES.md</code></td>
+<td>需署名照片的授權資訊</td>
+</tr>
+<tr>
+<td><code>tools/gen-qbank.js</code></td>
+<td>題庫驗證與題庫文件產生工具</td>
+</tr>
+<tr>
+<td>公開網站</td>
+<td>以 GitHub Pages 部署</td>
+</tr>
+</tbody></table>
+<h2 id="s28">11. 變更紀錄</h2><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>變更</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>v1.0</td>
+<td>2026-12-01</td>
+<td>開工前定稿</td>
+</tr>
+</tbody></table>
+<p>© 2026 吳三曼</p>
+</article></div></div></main>
+<footer>© 2026 吳三曼　版權所有</footer></body></html>
