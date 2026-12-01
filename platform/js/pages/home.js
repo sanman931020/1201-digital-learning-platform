@@ -25,7 +25,7 @@
   }
 
   /* 首頁草寫浮水印：固定於畫面、不攔截點擊；離開首頁時移除 */
-  P.WATERMARK = '1127AIark San Man-Wu';
+  P.WATERMARK = '1201AIark San Man-Wu';
   P.watermark = function (host) {
     const wm = h('div', { class: 'watermark', 'aria-hidden': 'true' }, h('span', null, P.WATERMARK));
     (host || document.querySelector('.app') || document.body).append(wm);
